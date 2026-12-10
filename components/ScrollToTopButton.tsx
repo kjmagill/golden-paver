@@ -47,7 +47,7 @@ const ScrollToTopButton: React.FC = () => {
       aria-label="Scroll to top"
       // Conditionally apply classes for visibility and transitions.
       // The button fades and slides in from the bottom when visible.
-      className={`fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-oxford-blue p-2.5 sm:p-3 rounded-full shadow-xl transition-all duration-300 ease-in-out hover:brightness-110 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold active:scale-95 ${
+      className={`fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 min-w-[44px] min-h-[44px] flex items-center justify-center bg-gradient-to-br from-brand-gold-light to-brand-gold text-brand-oxford-blue p-2.5 sm:p-3 rounded-full shadow-xl transition-all duration-300 ease-in-out hover:brightness-110 hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-gold active:scale-95 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >

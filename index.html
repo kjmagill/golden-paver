@@ -1,29 +1,20 @@
 <!DOCTYPE html>
-<!-- The `scroll-smooth` class enables smooth scrolling when navigating to anchor links -->
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
-    <link rel="manifest" href="/site.webmanifest">
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#111F3A" />
-    <meta name="msapplication-TileColor" content="#111F3A">
-    <meta name="msapplication-TileImage" content="/ms-tile-icon-144x144.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow">
-    
-    <!-- 
-      Static meta tags serve as a robust fallback.
-      They are immediately available for search engine crawlers that do not execute JavaScript
-      and for users if the dynamic script fails for any reason (e.g., network error).
-    -->
+    <meta name="robots" content="index, follow" />
+
     <link rel="canonical" href="https://www.goldenpaverrestorations.com/" />
-    
+
     <!-- Security Headers -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=()" />
-    
+
     <title>Golden Paver Restorations | #1 Paver Sealing & Repair in Cape May, Avalon & Stone Harbor, NJ</title>
 
     <!-- SEO Meta Tags -->
@@ -32,273 +23,119 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.goldenpaver.com/" />
+    <meta property="og:url" content="https://www.goldenpaverrestorations.com/" />
     <meta property="og:title" content="Golden Paver Restorations | #1 Paver Sealing & Repair in Cape May, Avalon & Stone Harbor, NJ" />
     <meta property="og:description" content="Restore your patio or driveway's beauty with Golden Paver Restorations. South Jersey's top-rated experts in paver sealing, cleaning & repair in Cape May, Avalon & Stone Harbor. Call 609-408-5000 for a FREE quote!" />
-    <meta property="og:image" content="https://i.ibb.co/rGDFR2QD/gp-social.png" />
+    <meta property="og:image" content="https://www.goldenpaverrestorations.com/images/gp-social.png" />
     <meta property="og:image:alt" content="Golden Paver Restorations - Premier Paver Sealing and Restoration services in South Jersey." />
     <meta property="og:site_name" content="Golden Paver Restorations" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.goldenpaver.com/" />
+    <meta name="twitter:url" content="https://www.goldenpaverrestorations.com/" />
     <meta name="twitter:title" content="Golden Paver Restorations | #1 Paver Sealing & Repair in Cape May, Avalon & Stone Harbor, NJ" />
     <meta name="twitter:description" content="Restore your patio or driveway's beauty with Golden Paver Restorations. South Jersey's top-rated experts in paver sealing, cleaning & repair in Cape May, Avalon & Stone Harbor. Call 609-408-5000 for a FREE quote!" />
-    <meta name="twitter:image" content="https://i.ibb.co/rGDFR2QD/gp-social.png" />
+    <meta name="twitter:image" content="https://www.goldenpaverrestorations.com/images/gp-social.png" />
     <meta name="twitter:image:alt" content="Golden Paver Restorations - Premier Paver Sealing and Restoration services in South Jersey." />
 
-    <!-- 
-      Dynamic Meta Tag Loader Script
-      This script asynchronously fetches SEO metadata from `metadata.json` and updates the DOM.
-      It runs in the <head> without blocking page rendering. If it fails, the static meta tags above remain as a fallback.
-      This declarative mapping approach makes it easy to add or modify tags in the future.
-    -->
-    <script>
-      (() => {
-        try {
-          // The metadata is embedded directly to avoid a failing network request, fixing the "Failed to fetch" error.
-          const meta = {
-            "name": "Golden Paver Restorations",
-            "description": "A modern marketing website for Golden Paver Restorations, a premier pavement restoration company. The site showcases services, before/after galleries, and provides a contact form for free quotes.",
-            "requestFramePermissions": [],
-            "pageTitle": "Golden Paver Restorations | #1 Paver Sealing & Repair in Cape May, Avalon & Stone Harbor, NJ",
-            "pageDescription": "Restore your patio or driveway's beauty with Golden Paver Restorations. South Jersey's top-rated experts in paver sealing, cleaning & repair in Cape May, Avalon & Stone Harbor. Call 609-408-5000 for a FREE quote!",
-            "keywords": "paver restoration, paver sealing South Jersey, paver cleaning Cape May, polymeric sand installation, driveway repair Avalon, patio restoration Stone Harbor, hardscape maintenance, paver repair Wildwood, paver sealing company, paver sealing near me, paver company Cape May County, hardscape restoration NJ, patio sealing Avalon NJ, driveway sealing Stone Harbor",
-            "ogImage": "https://i.ibb.co/rGDFR2QD/gp-social.png",
-            "ogImageAlt": "Golden Paver Restorations - Premier Paver Sealing and Restoration services in South Jersey.",
-            "twitterImage": "https://i.ibb.co/rGDFR2QD/gp-social.png",
-            "twitterImageAlt": "Golden Paver Restorations - Premier Paver Sealing and Restoration services in South Jersey.",
-            "canonicalUrl": "https://www.goldenpaver.com/"
-          };
+    <!-- Preload critical hero imagery -->
+    <link rel="preload" as="image" href="/images/canyonclub-before.jpg" />
+    <link rel="preload" as="image" href="/images/canyonclub-after.jpg" />
 
-          const mappings = [
-            // Page Title
-            { key: 'pageTitle', selector: 'title', attribute: 'textContent' },
-            { key: 'pageTitle', selector: 'meta[property="og:title"]', attribute: 'content' },
-            { key: 'pageTitle', selector: 'meta[name="twitter:title"]', attribute: 'content' },
-            
-            // Page Description
-            { key: 'pageDescription', selector: 'meta[name="description"]', attribute: 'content' },
-            { key: 'pageDescription', selector: 'meta[property="og:description"]', attribute: 'content' },
-            { key: 'pageDescription', selector: 'meta[name="twitter:description"]', attribute: 'content' },
+    <!-- Curated 2-Font Typography: Cinzel (Brand Wordmark) + Plus Jakarta Sans (Display & Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
 
-            // Canonical URL
-            { key: 'canonicalUrl', selector: 'link[rel="canonical"]', attribute: 'href' },
-            { key: 'canonicalUrl', selector: 'meta[property="og:url"]', attribute: 'content' },
-            { key: 'canonicalUrl', selector: 'meta[name="twitter:url"]', attribute: 'content' },
-
-            // Keywords
-            { key: 'keywords', selector: 'meta[name="keywords"]', attribute: 'content' },
-
-            // Images
-            { key: 'ogImage', selector: 'meta[property="og:image"]', attribute: 'content' },
-            { key: 'ogImageAlt', selector: 'meta[property="og:image:alt"]', attribute: 'content' },
-            { key: 'twitterImage', selector: 'meta[name="twitter:image"]', attribute: 'content' },
-            { key: 'twitterImageAlt', selector: 'meta[name="twitter:image:alt"]', attribute: 'content' },
-          ];
-
-          mappings.forEach(({ key, selector, attribute }) => {
-            const element = document.querySelector(selector);
-            const value = meta[key];
-            if (element && value) {
-              if (attribute === 'textContent') {
-                element.textContent = value;
-              } else {
-                element.setAttribute(attribute, value);
-              }
-            }
-          });
-          
-        } catch (error) {
-          console.error("Error dynamically setting meta tags:", error);
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Golden Paver Restorations",
+      "telephone": "+1-609-408-5000",
+      "url": "https://www.goldenpaverrestorations.com/",
+      "description": "Top-rated paver sealing, cleaning, and restoration services in South Jersey. We provide elite precision cleaning and industrial-grade sealing for patios and driveways.",
+      "image": "https://www.goldenpaverrestorations.com/images/gp-social.png",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cape May County",
+        "addressRegion": "NJ",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": "39.0987",
+          "longitude": "-74.8703"
+        },
+        "geoRadius": "40000"
+      },
+      "hasMap": "https://www.google.com/maps/search/paver+restoration/@39.0987,-74.8703,10z/",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00"
         }
-      })();
-    </script>
-
-    <!-- Preload critical assets -->
-    <link rel="preload" as="image" href="/images/canyonclub-before.jpg">
-    <link rel="preload" as="image" href="/images/canyonclub-after.jpg">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=EB+Garamond:wght@600&family=Lato:wght@400;600;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              'brand-gold': '#CA9703',
-              'brand-gold-light': '#D5AD36',
-              'brand-oxford-blue': '#111F3A',
-              'brand-powder-blue': '#9CB2C6',
-              // ACCESSIBILITY FIX: Darkened slate gray to meet WCAG AA contrast ratio of 4.5:1 for body text.
-              'brand-slate-gray': '#54667a',
-              'brand-bg': '#F9FAFB',
-            },
-            fontFamily: {
-              'sans': ['Lato', 'sans-serif'],
-              'display': ['Montserrat', 'sans-serif'],
-              'serif': ['"EB Garamond"', 'serif'],
-              'brand': ['Cinzel', 'serif'],
-            }
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Deep Cleaning",
+            "serviceType": "Hardscape Maintenance",
+            "description": "A thorough cleaning process to remove weeds, dirt, stains, and growths such as algae, moss, and lichen.",
+            "url": "https://www.goldenpaverrestorations.com/#services"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Polymeric Sanding",
+            "serviceType": "Hardscape Maintenance",
+            "description": "We replace old joint sand with new polymeric sand to prevent weed growth, resist erosion, and lock your pavers in place.",
+            "url": "https://www.goldenpaverrestorations.com/#services"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Paver Sealing",
+            "serviceType": "Hardscape Maintenance",
+            "description": "Application of high quality sealer to enhance colors and protect from future stains, weathering & UV damage.",
+            "url": "https://www.goldenpaverrestorations.com/#services"
           }
         }
-      }
-    </script>
-  <!-- 
-    An import map allows us to use bare module specifiers (like 'react') in our JavaScript modules,
-    and the browser will resolve them to the full URLs provided here. This avoids the need for a build step
-    for this simple project, allowing us to use React directly from a CDN.
-  -->
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
-    "react/": "https://aistudiocdn.com/react@^19.1.1/",
-    "react": "https://aistudiocdn.com/react@^19.1.1"
-  }
-}
-</script>
-<!-- Structured Data for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Golden Paver Restorations",
-  "telephone": "+1-609-408-5000",
-  "url": "https://www.goldenpaver.com/",
-  "description": "Top-rated paver sealing, cleaning, and restoration services in South Jersey. We provide elite precision cleaning and industrial-grade sealing for patios and driveways.",
-  "image": "https://i.ibb.co/rGDFR2QD/gp-social.png",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Cape May County",
-    "addressRegion": "NJ",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": "39.0987",
-      "longitude": "-74.8703"
-    },
-    "geoRadius": "40000"
-  },
-  "hasMap": "https://www.google.com/maps/search/paver+restoration/@39.0987,-74.8703,10z/",
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
       ],
-      "opens": "08:00",
-      "closes": "18:00"
+      "areaServed": [
+        { "@type": "City", "name": "Avalon" },
+        { "@type": "City", "name": "Stone Harbor" },
+        { "@type": "City", "name": "Cape May" },
+        { "@type": "City", "name": "Wildwood" },
+        { "@type": "City", "name": "Wildwood Crest" },
+        { "@type": "City", "name": "North Wildwood" },
+        { "@type": "City", "name": "North Cape May" },
+        { "@type": "City", "name": "Cape May Court House" },
+        { "@type": "AdministrativeArea", "name": "Cape May County" }
+      ]
     }
-  ],
-  "makesOffer": [
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Deep Cleaning",
-        "serviceType": "Hardscape Maintenance",
-        "description": "A thorough cleaning process to remove weeds, dirt, stains, and growths such as algae, moss, and lichen.",
-        "url": "https://www.goldenpaverrestorations.com/#services"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Polymeric Sanding",
-        "serviceType": "Hardscape Maintenance",
-        "description": "We replace old joint sand with new polymeric sand to prevent weed growth, resist erosion, and lock your pavers in place.",
-        "url": "https://www.goldenpaverrestorations.com/#services"
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Paver Sealing",
-        "serviceType": "Hardscape Maintenance",
-        "description": "Application of high quality sealer to enhance colors and protect from future stains, weathering & UV damage.",
-        "url": "https://www.goldenpaverrestorations.com/#services"
-      }
-    }
-  ],
-  "areaServed": [
-    { "@type": "City", "name": "Avalon" },
-    { "@type": "City", "name": "Stone Harbor" },
-    { "@type": "City", "name": "Cape May" },
-    { "@type": "City", "name": "Wildwood" },
-    { "@type": "City", "name": "Wildwood Crest" },
-    { "@type": "City", "name": "North Wildwood" },
-    { "@type": "City", "name": "North Cape May" },
-    { "@type": "City", "name": "Cape May Court House" },
-    { "@type": "AdministrativeArea", "name": "Cape May County" }
-  ]
-}
-</script>
-<!-- Accessibility Enhancement: Respects user preference for reduced motion -->
-<style>
-  @media (prefers-reduced-motion: reduce) {
-    /*
-      A comprehensive rule to disable all animations and transitions for users
-      who have requested reduced motion. This improves accessibility by removing
-      potentially distracting or nauseating effects.
-    */
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important; /* Prevents infinite animations */
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important; /* Disables smooth scrolling */
-    }
-  }
-</style>
-<!-- Custom Animation for Success Message -->
-<style>
-  @keyframes scale-in {
-    from {
-      transform: scale(0.5);
-      opacity: 0;
-    }
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-  @keyframes draw-check {
-    from {
-      stroke-dashoffset: 30;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  .animate-scale-in {
-    animation: scale-in 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  }
-  
-  .animate-draw-check {
-    stroke-dasharray: 30;
-    stroke-dashoffset: 30;
-    animation: draw-check 0.3s 0.2s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-  }
-</style>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-brand-bg text-brand-slate-gray font-sans">
+    </script>
+  </head>
+  <body class="bg-brand-bg text-brand-slate-gray font-sans antialiased">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

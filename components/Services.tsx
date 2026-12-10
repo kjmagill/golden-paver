@@ -1,94 +1,90 @@
 import React from 'react';
 import FadeIn from './FadeIn';
 
-// A "Sparkles" icon to represent a clean, "like-new" finish.
-const CleaningIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-    </svg>
-);
+interface ServiceStep {
+  step: string;
+  title: string;
+  description: string;
+  spec: string;
+}
 
-// A simplified icon of a push brush to represent the Polymeric Sanding process.
-const SandingIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-        {/* Brush Head */}
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 15h16" />
-        {/* Handle */}
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 15l7-11" />
-        {/* Bristles */}
-        <path strokeLinecap="round" strokeLinejoin="round" d="M6 15v4m4-4v4m4-4v4m4-4v4" />
-    </svg>
-);
-
-
-// A shield icon with a water droplet, symbolizing protection from the elements.
-const SealingIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-        {/* A standard, clean shield shape. */}
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        {/* A simple, clear water droplet path, positioned in the middle of the shield. */}
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 17.65c-1.38 0-2.5-1.12-2.5-2.5 0-2.85 2.5-5.15 2.5-5.15s2.5 2.3 2.5 5.15c0 1.38-1.12 2.5-2.5 2.5z" />
-    </svg>
-);
-
-
-const services = [
+const serviceSteps: ServiceStep[] = [
   {
-    icon: <CleaningIcon />,
-    title: 'Deep Cleaning',
-    description: 'A thorough cleaning process to remove weeds, dirt, stains, and growths such as algae, moss, and lichen.'
+    step: '01',
+    title: 'Deep Rotary Extraction',
+    description:
+      'High-flow rotary surface cleaning and targeted surfactants lift decades of embedded algae, moss, lichen, efflorescence, and driveway staining without etching paver edges.',
+    spec: '200°F+ Surface Wash · Bio-Safe Stain Treatment',
   },
   {
-    icon: <SandingIcon />,
-    title: 'Polymeric Sanding',
-    description: 'Replacing old sand with new polymeric sand to prevent weed growth, resist erosion, and lock your pavers in place.'
+    step: '02',
+    title: 'Polymeric Joint Stabilization',
+    description:
+      'Once pavers are bone-dry, we sweep commercial-grade polymer-infused sand deep into every joint and activate it to lock stones in place and block weed roots.',
+    spec: 'ASTM C144 Graded Sand · Washout Resistant',
   },
   {
-    icon: <SealingIcon />,
-    title: 'Paver Sealing',
-    description: 'Application of high quality sealer to enhance colors and protect from future stains, weathering & UV damage.'
+    step: '03',
+    title: 'Coastal UV & Salt-Air Sealing',
+    description:
+      'We apply a breathable silane/siloxane sealer engineered for barrier-island humidity, enriching stone pigment while shielding against salt crystallization and UV fade.',
+    spec: 'Breathable Matte or Satin · Anti-Skid Finish',
   },
 ];
 
-/**
- * The Services component displays the main offerings of the business.
- * It uses a grid layout to present each service in a clear and visually appealing card format,
- * with custom icons to represent each category.
- */
 const Services: React.FC = () => {
   return (
-    <section id="services" className="py-20 sm:py-24 lg:py-28 bg-gray-50/60 relative overflow-hidden">
-      {/* Subtle Background Accent */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-gold/20 to-transparent"></div>
-      
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="services" className="py-14 sm:py-20 lg:py-28 bg-brand-bg relative border-b border-slate-200/70">
+      <div className="container mx-auto px-5 sm:px-6 xl:px-10">
         <FadeIn>
-          <div className="text-center mb-12 sm:mb-16">
-            <span className="text-brand-gold font-display font-bold text-xs sm:text-sm tracking-[0.2em] uppercase mb-3 block">Proven Process</span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold font-display text-brand-oxford-blue tracking-tight">Our Restoration Services</h2>
-            <div className="w-12 h-1 bg-brand-gold mx-auto mt-4 mb-5 rounded-full"></div>
-            <p className="text-base sm:text-lg text-brand-slate-gray max-w-2xl mx-auto leading-relaxed">
-              Serving Cape May, Avalon & Stone Harbor with a meticulous three-step restoration process designed to last for years.
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 sm:gap-6 mb-10 sm:mb-14 lg:mb-16">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="h-px w-6 bg-brand-gold-text" aria-hidden="true" />
+                <span className="text-brand-gold-text font-display font-bold text-xs tracking-[0.18em] uppercase">
+                  Three-Step Restoration Process
+                </span>
+              </div>
+              <h2 className="text-[1.75rem] sm:text-4xl lg:text-[2.65rem] font-bold font-display text-brand-oxford-blue tracking-tight leading-[1.15] text-balance">
+                Engineered for South Jersey’s Coastal Climate
+              </h2>
+            </div>
+            <p className="text-[15px] sm:text-base text-brand-slate-gray max-w-md leading-relaxed lg:text-right">
+              Serving Cape May, Avalon, and Stone Harbor with an industrial three-stage workflow built to outlast salt air and freeze-thaw winters.
             </p>
           </div>
         </FadeIn>
-        
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 xl:gap-10">
-          {services.map((service, index) => (
-            <FadeIn key={index} delay={index * 150} direction="up">
-              <div className="group bg-white p-7 sm:p-9 lg:p-8 xl:p-9 rounded-2xl shadow-[0_10px_35px_-15px_rgba(0,0,0,0.08)] border border-gray-100 transition-all duration-500 hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.12)] hover:-translate-y-1.5 flex flex-col items-center text-center h-full relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-full h-1 bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                
-                <div className="flex justify-center mb-6 relative">
-                  <div className="absolute inset-0 bg-brand-gold/10 blur-xl rounded-full scale-0 group-hover:scale-150 transition-transform duration-500"></div>
-                  <div className="relative transform transition-transform duration-500 group-hover:scale-110">
-                    {service.icon}
-                  </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {serviceSteps.map((item, index) => (
+            <FadeIn
+              key={item.step}
+              delay={index * 100}
+              direction="up"
+              className={index === 2 ? 'md:col-span-2 lg:col-span-1 h-full' : 'h-full'}
+            >
+              <article className="bg-white p-6 sm:p-8 lg:p-9 rounded-2xl border border-slate-200/80 transition-all duration-200 hover:border-brand-gold/50 hover:shadow-[0_16px_40px_-16px_rgba(17,31,58,0.12)] flex flex-col h-full">
+                <div className="flex items-center justify-between mb-5 sm:mb-6">
+                  <span className="font-display font-bold text-2xl sm:text-3xl text-brand-gold-text tabular-nums tracking-tight">
+                    {item.step}
+                  </span>
+                  <span className="h-px flex-grow ml-4 bg-slate-200" aria-hidden="true" />
                 </div>
-                
-                <h3 className="text-xl sm:text-2xl font-bold font-display text-brand-oxford-blue mb-3 group-hover:text-brand-gold transition-colors duration-300">{service.title}</h3>
-                <p className="text-sm sm:text-base text-brand-slate-gray leading-relaxed">{service.description}</p>
-              </div>
+
+                <h3 className="text-xl sm:text-[1.35rem] font-bold font-display text-brand-oxford-blue mb-2.5 sm:mb-3 tracking-tight">
+                  {item.title}
+                </h3>
+
+                <p className="text-[15px] text-brand-slate-gray leading-relaxed flex-grow">
+                  {item.description}
+                </p>
+
+                <div className="pt-4 sm:pt-5 mt-5 sm:mt-6 border-t border-slate-100">
+                  <p className="text-xs font-display font-semibold text-brand-oxford-blue/80 tracking-wide">
+                    {item.spec}
+                  </p>
+                </div>
+              </article>
             </FadeIn>
           ))}
         </div>
