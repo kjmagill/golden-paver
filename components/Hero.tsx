@@ -34,10 +34,10 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Hairline Architectural Kicker (replaces pulsing SaaS pill) */}
-              <div className="inline-flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 mb-4 sm:mb-6 lg:mb-7">
-                <span className="h-px w-5 sm:w-8 bg-brand-gold shrink-0" aria-hidden="true" />
-                <span className="text-brand-gold-light font-display font-semibold text-[11px] sm:text-[13px] tracking-[0.14em] sm:tracking-[0.18em] uppercase">
-                  Cape May County · Coastal Hardscape Care
+              <div className="inline-flex items-center justify-center lg:justify-start gap-3 mb-4 sm:mb-6 lg:mb-7 max-w-full">
+                <span className="hidden sm:block h-px w-8 bg-brand-gold shrink-0" aria-hidden="true" />
+                <span className="text-brand-gold-light font-display font-semibold text-[10.5px] min-[375px]:text-[11px] sm:text-[13px] tracking-[0.11em] min-[375px]:tracking-[0.13em] sm:tracking-[0.18em] uppercase whitespace-nowrap">
+                  Cape May County · <span className="hidden sm:inline">Coastal </span>Hardscape Care
                 </span>
               </div>
 
@@ -73,18 +73,30 @@ const Hero: React.FC = () => {
               </div>
 
               {/* Grounded Trust Baseline */}
-              <div className="border-t border-white/10 pt-6 sm:pt-7 lg:pt-8 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 sm:gap-6 max-w-xl mx-auto lg:mx-0 text-left">
-                <div className="text-center lg:text-left">
-                  <p className="text-white font-display font-bold text-sm sm:text-base tabular-nums">5.0 Rated</p>
-                  <p className="text-xs text-brand-powder-blue/80 mt-0.5">Cape May County Reviews</p>
-                </div>
-                <div className="text-center lg:text-left border-l border-white/10 pl-4 sm:pl-6">
-                  <p className="text-white font-display font-bold text-sm sm:text-base">3-Step System</p>
-                  <p className="text-xs text-brand-powder-blue/80 mt-0.5">Clean · Sand · Seal</p>
-                </div>
-                <div className="col-span-2 sm:col-span-1 pt-4 border-t border-white/10 sm:pt-0 sm:border-t-0 text-center lg:text-left sm:border-l sm:border-white/10 sm:pl-6">
-                  <p className="text-white font-display font-bold text-sm sm:text-base">Licensed & Insured</p>
-                  <p className="text-xs text-brand-powder-blue/80 mt-0.5">Residential & Marina Estates</p>
+              <div className="border-t border-white/10 pt-4 sm:pt-7 lg:pt-8 max-w-xl mx-auto lg:mx-0">
+                {/* Mobile: compact single-line summary preserving above-the-fold space */}
+                <p className="sm:hidden flex items-center justify-center gap-2 min-[375px]:gap-2.5 text-[11px] min-[375px]:text-xs font-display font-medium text-brand-powder-blue/90 tracking-[0.02em] whitespace-nowrap">
+                  <span className="text-white font-semibold tabular-nums">5.0 Rated</span>
+                  <span className="text-brand-gold" aria-hidden="true">·</span>
+                  <span>3-Step System</span>
+                  <span className="text-brand-gold" aria-hidden="true">·</span>
+                  <span>Licensed &amp; Insured</span>
+                </p>
+
+                {/* Tablet & Desktop: full 3-column architectural baseline */}
+                <div className="hidden sm:grid sm:grid-cols-3 gap-6 text-left">
+                  <div className="text-center lg:text-left">
+                    <p className="text-white font-display font-bold text-sm sm:text-base tabular-nums">5.0 Rated</p>
+                    <p className="text-xs text-brand-powder-blue/80 mt-0.5">Cape May County Reviews</p>
+                  </div>
+                  <div className="text-center lg:text-left sm:border-l sm:border-white/10 sm:pl-6">
+                    <p className="text-white font-display font-bold text-sm sm:text-base">3-Step System</p>
+                    <p className="text-xs text-brand-powder-blue/80 mt-0.5">Clean · Sand · Seal</p>
+                  </div>
+                  <div className="text-center lg:text-left sm:border-l sm:border-white/10 sm:pl-6">
+                    <p className="text-white font-display font-bold text-sm sm:text-base">Licensed &amp; Insured</p>
+                    <p className="text-xs text-brand-powder-blue/80 mt-0.5">Residential &amp; Marina Estates</p>
+                  </div>
                 </div>
               </div>
             </motion.div>
